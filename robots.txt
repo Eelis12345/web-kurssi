@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://KAYTTAJANIMI.github.io/REPON-NIMI/sitemap.xml

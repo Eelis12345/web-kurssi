@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sivua ei löydy (404) – Pohjanpiha Festival</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --primary: #1b2a4a;
+      --text: #1b2a4a;
+      --accent: #e0583b;
+      --border: #cbd5e1;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --primary: #0b1120;
+        --text: #f1f5f9;
+        --accent: #f26b4e;
+        --border: #334155;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 36rem;
+      width: 100%;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--accent);
+      border-radius: 0.75rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+    }
+    h1 {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    a {
+      display: inline-block;
+      background-color: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-weight: 700;
+      padding: 0.7rem 1.1rem;
+      border-radius: 0.5rem;
+      border-bottom: 3px solid var(--accent);
+    }
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sivua ei löydy (404)</h1>
+    <p>Etsimääsi sivua ei ole olemassa tai sen osoite on muuttunut. Siirry takaisin Pohjanpiha Festivalin sivuille alta.</p>
+    <nav aria-label="Sivuston päälinkit">
+      <a href="https://KAYTTAJANIMI.github.io/REPON-NIMI/">Etusivu</a>
+      <a href="https://KAYTTAJANIMI.github.io/REPON-NIMI/about.html">Artistit</a>
+      <a href="https://KAYTTAJANIMI.github.io/REPON-NIMI/listing.html">Osta liput</a>
+      <a href="https://KAYTTAJANIMI.github.io/REPON-NIMI/contact.html">Lähetä kysymyksiä</a>
+    </nav>
+  </main>
+</body>
+</html>

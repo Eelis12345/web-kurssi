@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    rect { fill: #1b2a4a; }
+    circle { fill: #e0583b; }
+    text { fill: #f4f6fb; font-family: system-ui, sans-serif; font-weight: 800; font-size: 28px; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #0f172a; }
+      circle { fill: #f26b4e; }
+    }
+  </style>
+  <rect width="64" height="64" rx="14" />
+  <circle cx="50" cy="14" r="6" />
+  <text x="12" y="43">PF</text>
+</svg>

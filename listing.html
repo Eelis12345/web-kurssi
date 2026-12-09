@@ -3,9 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <title>Ohjelma ja liput – Pohjanpiha Festival Alavus</title>
+  <meta name="description" content="Katso Pohjanpiha Festivalin koko ohjelma ja hanki pääsyliput virallisen lippukumppanimme kautta Alavuden kesäfestivaaleille.">
+  <meta property="og:title" content="Ohjelma ja liput – Pohjanpiha Festival Alavus">
+  <meta property="og:description" content="Katso Pohjanpiha Festivalin koko ohjelma ja hanki pääsyliput virallisen lippukumppanimme kautta.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/Eelis12345/web-kurssi/listing.html">
+  <meta property="og:image" content="https://github.com/Eelis12345/web-kurssi/og-image.svg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
-  <title>Pohjanpiha Festival – Ohjelma ja liput</title>
 </head>
 <body>
   <header>
@@ -52,38 +60,38 @@
       <h2 id="ohjelma-otsikko">Festivaalin ohjelma ja esiintyjät</h2>
 
       <div class="filter-bar js-only">
-      <div class="filter-buttons" role="group" aria-label="Suodata keikkoja">
-        <button type="button" class="filter-btn" data-gig-filter="all" aria-pressed="true">
-          Kaikki keikat
-        </button>
-        <button type="button" class="filter-btn" data-gig-filter="starred" aria-pressed="false">
-          Vain tähdellä merkityt
-        </button>
-      </div>
-
-      <div class="search-box">
-        <label for="gig-search" class="visually-hidden">Hae artistia tai lavaa</label>
-        <input type="search" id="gig-search" placeholder="Hae artistia tai lavaa...">
-      </div>
-
-      <p id="gig-status" class="status-text" role="status"></p>
-    </div>
-
-    <div class="card-list" id="artist-list">
-      <section class="artist-card no-image">
-        <div class="artist-info">
-          <span class="stage-badge">3 lavaa • Alavus</span>
-          <h2>Festivaalin ohjelma ja lavat</h2>
-          <p>Esiintyjät julkaistaan Päälavalle, Järvilavalle ja Lava 3:lle. Jos ohjelmalista ei lataudu selaimeesi, saat ajantasaiset soittoajat myös infopisteeltä tai soittamalla numeroon 040 123 4567.</p>
+        <div class="filter-buttons" role="group" aria-label="Suodata keikkoja">
+          <button type="button" class="filter-btn" data-gig-filter="all" aria-pressed="true">
+            Kaikki keikat
+          </button>
+          <button type="button" class="filter-btn" data-gig-filter="starred" aria-pressed="false">
+            Vain tähdellä merkityt
+          </button>
         </div>
-      </section>
-    </div>
 
-    <div class="load-more-wrap js-only">
-      <button type="button" id="load-more-btn" class="cta" hidden>
-        Näytä lisää
-      </button>
-    </div>
+        <div class="search-box">
+          <label for="gig-search" class="visually-hidden">Hae artistia tai lavaa</label>
+          <input type="search" id="gig-search" placeholder="Hae artistia tai lavaa...">
+        </div>
+
+        <p id="gig-status" class="status-text" role="status"></p>
+      </div>
+
+      <div class="card-list" id="artist-list">
+        <section class="artist-card no-image">
+          <div class="artist-info">
+            <span class="stage-badge">3 lavaa • Alavus</span>
+            <h2>Festivaalin ohjelma ja lavat</h2>
+            <p>Esiintyjät julkaistaan Päälavalle, Järvilavalle ja Lava 3:lle. Jos ohjelmalista ei lataudu selaimeesi, saat ajantasaiset soittoajat myös infopisteeltä tai soittamalla numeroon 040 123 4567.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="load-more-wrap js-only">
+        <button type="button" id="load-more-btn" class="cta" hidden>
+          Näytä lisää
+        </button>
+      </div>
     </section>
   </main>
 

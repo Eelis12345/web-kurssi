@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#1b2a4a" />
+  <rect x="0" y="0" width="1200" height="18" fill="#e0583b" />
+  <rect x="0" y="612" width="1200" height="18" fill="#e0583b" />
+  <text x="90" y="230" fill="#f26b4e" font-family="system-ui, sans-serif" font-weight="800" font-size="34" letter-spacing="3">ALAVUS • HEINÄKUU 2026 • 2 PÄIVÄÄ</text>
+  <text x="90" y="340" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="800" font-size="82">POHJANPIHA FESTIVAL</text>
+  <text x="90" y="425" fill="#f4f6fb" font-family="system-ui, sans-serif" font-weight="500" font-size="38">Kolme lavaa ja 30 esiintyjää vanhalla talonpihalla järven rannalla</text>
+</svg>

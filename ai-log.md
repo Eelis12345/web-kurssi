@@ -17,4 +17,5 @@
 # pyysin apua virhetilojen tekemiseen
 
 ## E5
-# 
+# kysyin apua vielä sivun parantamiseen
+# pyysin tekemään robots.txt, sitemap.xml, favicon.svg ja og-image.svg tiedostot
