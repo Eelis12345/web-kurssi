@@ -280,7 +280,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const section = document.createElement("section");
       section.className = "artist-card";
       section.dataset.gigId = gigId;
-
+        
       const imageUrl = item.image ?? item.image_url;
       if (typeof imageUrl === "string" && imageUrl.trim() !== "") {
         const img = document.createElement("img");
@@ -288,7 +288,10 @@ document.addEventListener("DOMContentLoaded", () => {
         img.alt = titleText;
         img.width = 200;
         img.height = 200;
-        img.loading = "lazy";
+        img.decoding = "async";
+        if (index >= 2) {
+          img.loading = "lazy";
+        }
         img.addEventListener("error", () => {
           img.remove();
           section.classList.add("no-image");

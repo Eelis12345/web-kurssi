@@ -594,12 +594,20 @@ footer {
   }
 }
 
-/* Vähennetty liike (Luento 4) */
+/* E5: Piilota vain JS:llä toimivat suodattimet, jos JS ei ole päällä */
+.no-js .js-only {
+  display: none;
+}
+
+/* E5: Vähennetty liike (Luento 9) */
 @media (prefers-reduced-motion: reduce) {
-  nav a,
-  .popover-trigger,
-  .cta {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

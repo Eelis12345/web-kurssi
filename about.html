@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fi">
+<html lang="fi" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -40,7 +40,7 @@
   <main>
     <h1>Pohjanpiha Festival Esiintyjät</h1>
 
-    <div class="filter-bar">
+    <div class="filter-bar js-only">
       <div class="filter-buttons" role="group" aria-label="Suodata keikkoja">
         <button type="button" class="filter-btn" data-gig-filter="all" aria-pressed="true">
           Kaikki keikat
@@ -55,14 +55,20 @@
         <input type="search" id="gig-search" placeholder="Hae artistia tai lavaa...">
       </div>
 
-      <p id="gig-status" class="status-text" role="status">
-        Ladataan esiintyjiä...
-      </p>
+      <p id="gig-status" class="status-text" role="status"></p>
     </div>
 
-    <div class="card-list" id="artist-list"></div>
+    <div class="card-list" id="artist-list">
+      <section class="artist-card no-image">
+        <div class="artist-info">
+          <span class="stage-badge">3 lavaa • Alavus</span>
+          <h2>Festivaalin ohjelma ja lavat</h2>
+          <p>Esiintyjät julkaistaan Päälavalle, Järvilavalle ja Lava 3:lle. Jos ohjelmalista ei lataudu selaimeesi, saat ajantasaiset soittoajat myös infopisteeltä tai soittamalla numeroon 040 123 4567.</p>
+        </div>
+      </section>
+    </div>
 
-    <div class="load-more-wrap">
+    <div class="load-more-wrap js-only">
       <button type="button" id="load-more-btn" class="cta" hidden>
         Näytä lisää
       </button>
