@@ -133,33 +133,3 @@ input, textarea
     width: 100%;
     max-width: 100%;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*
-{
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-    background-color: rgb(177, 181, 196);
-    box-shadow: 5px 5px 10px 0px rgba(0, 0, 0, 50%);
-    padding: 30px;
-    border-radius: 10px;
-    
-}
-*/
-
