@@ -12,7 +12,9 @@
 # pyysin apua kysymysten tarkistamisessa
 
 ## E4
-#
+# kysyin miten saan esiintyjien tiedot rajapinnasta
+# kysyin apua yhden virheen korjaamiseen missä tähdellä merkittyihin oli jäänyt jotain vanhoja artisteja eli sivulla luki että tähdellä merkittyjä oli kaksi vaikka niitä ei ollut yhtään
+# pyysin apua virhetilojen tekemiseen
 
 ## E5
 #

@@ -29,7 +29,7 @@
             <p>Tasaiset kulkureitit talonpihalla ja esteetön katselualue Päälavalla.</p>
           </li>
           <li>
-            <a href="listing.html">Liput portilta ja ennakkoon</a>
+            <a href="listing.html">Liput ja ohjelma</a>
             <p>Ennakkoliput myy virallinen lippukumppanimme.</p>
           </li>
         </ul>
@@ -49,71 +49,23 @@
           Vain tähdellä merkityt
         </button>
       </div>
+
+      <div class="search-box">
+        <label for="gig-search" class="visually-hidden">Hae artistia tai lavaa</label>
+        <input type="search" id="gig-search" placeholder="Hae artistia tai lavaa...">
+      </div>
+
       <p id="gig-status" class="status-text" role="status">
-        Näytetään 4 / 4 keikkaa (tähdellä merkittyjä: 0).
+        Ladataan esiintyjiä...
       </p>
     </div>
 
-    <div class="card-list" id="artist-list">
-      <section class="artist-card" data-gig-id="jari">
-        <img src="images/jari.png" alt="Artisti Jari esiintymässä" width="200" height="200">
-        <div class="artist-info">
-          <div class="artist-header">
-            <span class="stage-badge">Pe • Päälava • klo 17.00–17.45</span>
-            <button type="button" class="star-btn" aria-pressed="false">
-              <span class="star-icon" aria-hidden="true">☆</span>
-              <span class="star-text">Merkitse tähdellä</span>
-            </button>
-          </div>
-          <h2>Jari</h2>
-          <p>Jari soittaa akustista suomirockia ja kesäisiä klassikoita avaten perjantain Päälavan ohjelman.</p>
-        </div>
-      </section>
+    <div class="card-list" id="artist-list"></div>
 
-      <section class="artist-card" data-gig-id="jukka">
-        <img src="images/jukka.png" alt="Artisti Jukka soittamassa huuliharppua" width="200" height="200">
-        <div class="artist-info">
-          <div class="artist-header">
-            <span class="stage-badge">Pe • Lava 3 • klo 18.00–18.15</span>
-            <button type="button" class="star-btn" aria-pressed="false">
-              <span class="star-icon" aria-hidden="true">☆</span>
-              <span class="star-text">Merkitse tähdellä</span>
-            </button>
-          </div>
-          <h2>Jukka</h2>
-          <p>Jukka soittaa huuliharppua ja tuo talonpihan iltaan juurevaa blues-tunnelmaa.</p>
-        </div>
-      </section>
-
-      <section class="artist-card" data-gig-id="pekka">
-        <img src="images/pekka.jpg" alt="Artisti Pekka esiintymässä" width="200" height="200">
-        <div class="artist-info">
-          <div class="artist-header">
-            <span class="stage-badge">La • Järvilava • klo 19.30–20.30</span>
-            <button type="button" class="star-btn" aria-pressed="false">
-              <span class="star-icon" aria-hidden="true">☆</span>
-              <span class="star-text">Merkitse tähdellä</span>
-            </button>
-          </div>
-          <h2>Pekka</h2>
-          <p>Pekka soittaa sähkökitaraa ja rakentaa energisiä instrumentaalimaisemia järven rannassa.</p>
-        </div>
-      </section>
-
-      <section class="artist-card" data-gig-id="sirpa">
-        <img src="images/sirpa.png" alt="Artisti Sirpa esiintymässä" width="200" height="200">
-        <div class="artist-info">
-          <div class="artist-header">
-            <span class="stage-badge">La • Päälava • klo 21.00–22.15</span>
-            <button type="button" class="star-btn" aria-pressed="false">
-              <span class="star-icon" aria-hidden="true">☆</span>
-              <span class="star-text">Merkitse tähdellä</span>
-            </button>
-          </div>
-          <h2>Sirpa</h2>
-          <p>Sirpa soittaa koskettimia ja laulaa lauantai-illan päättävässä tunnelmallisessa konsertissa.</p>
-        </div>
-      </section>
+    <div class="load-more-wrap">
+      <button type="button" id="load-more-btn" class="cta" hidden>
+        Näytä lisää
+      </button>
     </div>
   </main>
 

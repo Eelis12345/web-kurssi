@@ -1,72 +1,511 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // =========================================================
-  // 1. KEIKKOJEN TÄHTIMERKINTÄ JA SUODATUS (about.html)
-  // =========================================================
+  const API_BASE = "https://vectorsigma.org/briefer/api/v1";
+  const CUSTOMER_ID = 3; // Toimeksianto Nº 03: Pohjanpiha Festival
   const STAR_STORAGE_KEY = "pohjanpiha-starred-gigs";
-  const artistList = document.getElementById("artist-list");
-  const filterButtons = document.querySelectorAll("[data-gig-filter]");
-  const listStatus = document.getElementById("gig-status");
+  const DRAFT_STORAGE_KEY = "pohjanpiha-contact-draft";
 
-  if (artistList && filterButtons.length > 0) {
-    const cards = artistList.querySelectorAll(".artist-card[data-gig-id]");
-    let starredIds = [];
-    let currentFilter = "all";
+  // =========================================================
+  // APUFUNKTIOT: URL, FETCH, 429 RETRY JA MUOTOILU
+  // =========================================================
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-    // Lue tallennetut tähdet turvallisesti
+  function buildApiUrl(endpoint, params = {}) {
+    const url = new URL(`${API_BASE}${endpoint}`);
+    url.searchParams.set("customer", String(CUSTOMER_ID));
+    url.searchParams.set("lang", "fi");
+
+    for (const [key, value] of Object.entries(params)) {
+      if (value != null && value !== "") {
+        url.searchParams.set(key, String(value));
+      }
+    }
+    return url;
+  }
+
+  async function getJSON(url) {
+    const res = await fetch(url);
+    if (!res.ok) {
+      const error = new Error(`HTTP ${res.status}`);
+      error.status = res.status;
+      const retryHeader = res.headers.get("Retry-After");
+      const parsedRetry = Number(retryHeader);
+      error.retryAfter =
+        Number.isFinite(parsedRetry) && parsedRetry > 0 ? parsedRetry : 3;
+      throw error;
+    }
+    return res.json();
+  }
+
+  async function getWithRetry(url, onStatus, tries = 3) {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        return await getJSON(url);
+      } catch (error) {
+        if (error.status !== 429 || attempt >= tries) {
+          throw error;
+        }
+        const seconds = error.retryAfter;
+        if (typeof onStatus === "function") {
+          onStatus(
+            `Palvelin on ruuhkautunut (429). Yritetään uudelleen ${seconds} s kuluttua...`,
+            { error: true }
+          );
+        }
+        await wait(seconds * 1000);
+      }
+    }
+  }
+
+  function formatDateFi(value) {
+    if (value == null || value === "") return null;
+    const str = String(value).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+      const date = new Date(`${str}T12:00:00`);
+      if (!Number.isNaN(date.getTime())) {
+        return date.toLocaleDateString("fi-FI");
+      }
+    }
+    return str;
+  }
+
+  function formatPriceFi(price) {
+    if (price == null || price === "") return null;
+    const num = Number(price);
+    if (Number.isFinite(num)) {
+      return num.toLocaleString("fi-FI", {
+        style: "currency",
+        currency: "EUR",
+      });
+    }
+    return String(price);
+  }
+
+  function loadStarredIds() {
     try {
       const saved = JSON.parse(localStorage.getItem(STAR_STORAGE_KEY));
-      if (Array.isArray(saved)) {
-        starredIds = saved;
-      }
+      return Array.isArray(saved) ? saved.map(String) : [];
     } catch {
-      starredIds = [];
+      return [];
     }
+  }
 
-    const saveStars = () => {
-      try {
-        localStorage.setItem(STAR_STORAGE_KEY, JSON.stringify(starredIds));
-      } catch {
-        // Ohitetaan virhe, jos selain estää localStoragen file://-tilassa
+  function saveStarredIds(ids) {
+    try {
+      localStorage.setItem(STAR_STORAGE_KEY, JSON.stringify(ids));
+    } catch {
+      // Ohitetaan virhe, jos tallennus on estetty
+    }
+  }
+
+  // =========================================================
+  // 1. ASIAKKAAN TIEDOT RAJAPINNASTA (/customer)
+  // =========================================================
+  const customerBox = document.getElementById("customer-info");
+  const customerStatus = document.getElementById("customer-status");
+
+  async function loadCustomerInfo() {
+    if (!customerBox) return;
+
+    const setCustomerStatus = (text, { error = false } = {}) => {
+      if (!customerStatus) return;
+      customerStatus.textContent = text;
+      customerStatus.classList.toggle("error-text", error);
+    };
+
+    setCustomerStatus("Ladataan tapahtumatietoja...");
+    customerBox.setAttribute("aria-busy", "true");
+
+    try {
+      const url = buildApiUrl("/customer");
+      const data = await getWithRetry(url, setCustomerStatus);
+      const customer = data?.customer ?? data;
+
+      customerBox.replaceChildren();
+
+      if (!customer || typeof customer !== "object") {
+        setCustomerStatus("Tapahtumatietoja ei ole vielä saatavilla.");
+        return;
+      }
+
+      const name = customer.name ?? customer.company ?? "Pohjanpiha Festival";
+      const heading = document.createElement("h2");
+      heading.textContent = String(name);
+      customerBox.append(heading);
+
+      const desc = customer.description ?? customer.tagline ?? customer.summary;
+      if (desc != null && String(desc).trim() !== "") {
+        const p = document.createElement("p");
+        p.textContent = String(desc);
+        customerBox.append(p);
+      }
+
+      const detailsList = document.createElement("ul");
+      detailsList.className = "customer-details";
+
+      const locationParts = [customer.address, customer.town ?? customer.city]
+        .filter((part) => part != null && String(part).trim() !== "")
+        .map(String);
+
+      if (locationParts.length > 0) {
+        const li = document.createElement("li");
+        li.textContent = `Paikka: ${locationParts.join(", ")}`;
+        detailsList.append(li);
+      }
+
+      if (Array.isArray(customer.hours) && customer.hours.length > 0) {
+        for (const row of customer.hours) {
+          if (!row || typeof row !== "object") continue;
+          const days = row.days ?? row.day ?? "";
+          const open = row.open ?? "";
+          const close = row.close ?? "";
+          const timeText = open && close ? `${open}–${close}` : open || close;
+          const line = [days, timeText].filter(Boolean).join(": ");
+          if (line) {
+            const li = document.createElement("li");
+            li.textContent = line;
+            detailsList.append(li);
+          }
+        }
+      } else if (
+        customer.hours != null &&
+        typeof customer.hours === "string" &&
+        customer.hours.trim() !== ""
+      ) {
+        const li = document.createElement("li");
+        li.textContent = `Aukioloajat: ${customer.hours}`;
+        detailsList.append(li);
+      }
+
+      const contact = customer.contact;
+      if (contact && typeof contact === "object") {
+        const contactParts = [contact.name, contact.role, contact.email, contact.phone]
+          .filter((v) => v != null && String(v).trim() !== "")
+          .map(String);
+        if (contactParts.length > 0) {
+          const li = document.createElement("li");
+          li.textContent = `Yhteyshenkilö: ${contactParts.join(" • ")}`;
+          detailsList.append(li);
+        }
+      } else if (customer.phone != null || customer.email != null) {
+        const contactParts = [customer.phone, customer.email]
+          .filter((v) => v != null && String(v).trim() !== "")
+          .map(String);
+        if (contactParts.length > 0) {
+          const li = document.createElement("li");
+          li.textContent = `Yhteystiedot: ${contactParts.join(" | ")}`;
+          detailsList.append(li);
+        }
+      }
+
+      if (detailsList.children.length > 0) {
+        customerBox.append(detailsList);
+      }
+
+      setCustomerStatus("");
+    } catch (error) {
+      if (error.status === 429) {
+        setCustomerStatus(
+          "Palvelin on juuri nyt ruuhkautunut. Päivitä sivu hetken kuluttua.",
+          { error: true }
+        );
+      } else {
+        setCustomerStatus(
+          "Tapahtumatietoja ei voitu ladata juuri nyt. Tarkista yhteys ja yritä uudelleen.",
+          { error: true }
+        );
+      }
+    } finally {
+      customerBox.removeAttribute("aria-busy");
+    }
+  }
+
+  loadCustomerInfo();
+
+  // =========================================================
+  // 2. ESIINTYJÄT / OHJELMA RAJAPINNASTA (/items) + TÄHDET
+  // =========================================================
+  const artistList = document.getElementById("artist-list");
+  const filterButtons = document.querySelectorAll("[data-gig-filter]");
+  const searchInput = document.getElementById("gig-search");
+  const listStatus = document.getElementById("gig-status");
+  const loadMoreBtn = document.getElementById("load-more-btn");
+
+  if (artistList) {
+    let allItems = [];
+    let nextCursor = null;
+    let totalCount = null;
+    let starredIds = loadStarredIds();
+    let currentFilter = "all";
+    let searchQuery = "";
+    let isLoading = false;
+
+    const setListStatus = (text, { error = false } = {}) => {
+      if (!listStatus) return;
+      listStatus.textContent = text;
+      listStatus.classList.toggle("error-text", error);
+    };
+
+    const getItemId = (item, fallbackIndex) =>
+      String(item.id ?? item.slug ?? item.name ?? item.title ?? `item-${fallbackIndex}`);
+
+    const buildBadgeText = (item) => {
+      const parts = [];
+      const dayText = formatDateFi(item.day ?? item.date ?? item.paiva);
+      if (dayText) parts.push(dayText);
+
+      const stage = item.stage ?? item.lava ?? item.location ?? item.venue;
+      if (stage != null && String(stage).trim() !== "") {
+        parts.push(String(stage).trim());
+      }
+
+      const start = item.start_time ?? item.startTime;
+      const end = item.end_time ?? item.endTime;
+      const rawTime = item.time ?? item.aika ?? item.slot;
+      if (start != null && end != null) {
+        parts.push(`klo ${start}–${end}`);
+      } else if (start != null) {
+        parts.push(`klo ${start}`);
+      } else if (rawTime != null && String(rawTime).trim() !== "") {
+        parts.push(String(rawTime).trim());
+      }
+
+      return parts.join(" • ");
+    };
+
+    const createItemCard = (item, index) => {
+      const gigId = getItemId(item, index);
+      const isStarred = starredIds.includes(gigId);
+      const titleText = String(item.name ?? item.title ?? "Esiintyjä");
+
+      const section = document.createElement("section");
+      section.className = "artist-card";
+      section.dataset.gigId = gigId;
+
+      const imageUrl = item.image ?? item.image_url;
+      if (typeof imageUrl === "string" && imageUrl.trim() !== "") {
+        const img = document.createElement("img");
+        img.src = imageUrl.trim();
+        img.alt = titleText;
+        img.width = 200;
+        img.height = 200;
+        img.loading = "lazy";
+        img.addEventListener("error", () => {
+          img.remove();
+          section.classList.add("no-image");
+        });
+        section.append(img);
+      } else {
+        section.classList.add("no-image");
+      }
+
+      const info = document.createElement("div");
+      info.className = "artist-info";
+
+      const header = document.createElement("div");
+      header.className = "artist-header";
+
+      const badgeText = buildBadgeText(item);
+      if (badgeText) {
+        const badge = document.createElement("span");
+        badge.className = "stage-badge";
+        badge.textContent = badgeText;
+        header.append(badge);
+      }
+
+      const starBtn = document.createElement("button");
+      starBtn.type = "button";
+      starBtn.className = "star-btn";
+      starBtn.setAttribute("aria-pressed", String(isStarred));
+
+      const starIcon = document.createElement("span");
+      starIcon.className = "star-icon";
+      starIcon.setAttribute("aria-hidden", "true");
+      starIcon.textContent = isStarred ? "★" : "☆";
+
+      const starText = document.createElement("span");
+      starText.className = "star-text";
+      starText.textContent = isStarred ? "Tähdellä merkitty" : "Merkitse tähdellä";
+
+      starBtn.append(starIcon, starText);
+      header.append(starBtn);
+      info.append(header);
+
+      const h2 = document.createElement("h2");
+      h2.textContent = titleText;
+      info.append(h2);
+
+      const desc = item.description ?? item.summary ?? item.bio;
+      if (desc != null && String(desc).trim() !== "") {
+        const p = document.createElement("p");
+        p.textContent = String(desc);
+        info.append(p);
+      }
+
+      const tagsSource = item.tags ?? item.genres ?? item.traits ?? item.diets;
+      if (Array.isArray(tagsSource)) {
+        const cleanTags = tagsSource
+          .filter((t) => t != null && String(t).trim() !== "")
+          .map(String);
+        if (cleanTags.length > 0) {
+          const tagP = document.createElement("p");
+          tagP.className = "field-hint";
+          tagP.textContent = cleanTags.join(", ");
+          info.append(tagP);
+        }
+      } else if (item.genre != null && String(item.genre).trim() !== "") {
+        const genreP = document.createElement("p");
+        genreP.className = "field-hint";
+        genreP.textContent = String(item.genre);
+        info.append(genreP);
+      }
+
+      const priceText = formatPriceFi(item.price);
+      if (priceText) {
+        const priceP = document.createElement("p");
+        priceP.className = "item-price";
+        priceP.textContent = priceText;
+        info.append(priceP);
+      }
+
+      section.append(info);
+      return section;
+    };
+
+    const renderFilteredItems = () => {
+      artistList.replaceChildren();
+
+      if (allItems.length === 0) {
+        setListStatus("Esiintyjiä ei ole vielä julkaistu.");
+        return;
+      }
+
+      // Siivoa vanhat E3-vaiheen tunnisteet, kun kaikki sivut on ladattu
+      if (!nextCursor) {
+        const validIds = new Set(
+          allItems.map((item, index) => getItemId(item, index))
+        );
+        const cleaned = starredIds.filter((id) => validIds.has(id));
+        if (cleaned.length !== starredIds.length) {
+          starredIds = cleaned;
+          saveStarredIds(starredIds);
+        }
+      }
+
+      const matchingStarredCount = allItems.filter((item, index) =>
+        starredIds.includes(getItemId(item, index))
+      ).length;
+
+      const normalizedQuery = searchQuery.trim().toLocaleLowerCase("fi");
+      let visibleCount = 0;
+
+      allItems.forEach((item, index) => {
+        const gigId = getItemId(item, index);
+        const isStarred = starredIds.includes(gigId);
+
+        if (currentFilter === "starred" && !isStarred) {
+          return;
+        }
+
+        if (normalizedQuery !== "") {
+          const haystack = [
+            item.name,
+            item.title,
+            item.description,
+            item.stage,
+            item.lava,
+            item.genre,
+            item.day,
+          ]
+            .filter((v) => v != null)
+            .join(" ")
+            .toLocaleLowerCase("fi");
+
+          if (!haystack.includes(normalizedQuery)) {
+            return;
+          }
+        }
+
+        const card = createItemCard(item, index);
+        artistList.append(card);
+        visibleCount += 1;
+      });
+
+      const totalAvailable = totalCount ?? allItems.length;
+      if (visibleCount === 0) {
+        if (currentFilter === "starred") {
+          setListStatus(
+            "Näytetään 0 keikkaa. Et ole vielä merkinnyt yhtään keikkaa tähdellä."
+          );
+        } else {
+          setListStatus(
+            `Hakusanalla "${searchQuery.trim()}" ei löytynyt yhtään keikkaa.`
+          );
+        }
+      } else {
+        setListStatus(
+          `Näytetään ${visibleCount} / ${totalAvailable} keikkaa (tähdellä merkittyjä: ${matchingStarredCount}).`
+        );
       }
     };
 
-    const renderGigs = () => {
-      let visibleCount = 0;
+    const updateLoadMoreButton = () => {
+      if (!loadMoreBtn) return;
+      loadMoreBtn.hidden = !nextCursor;
+      loadMoreBtn.disabled = isLoading;
+    };
 
-      for (const card of cards) {
-        const gigId = card.dataset.gigId;
-        const isStarred = starredIds.includes(gigId);
-        const starBtn = card.querySelector(".star-btn");
-        const starIcon = card.querySelector(".star-icon");
-        const starText = card.querySelector(".star-text");
+    const fetchItemsPage = async (cursor = null) => {
+      if (isLoading) return;
+      isLoading = true;
+      updateLoadMoreButton();
 
-        card.dataset.starred = String(isStarred);
+      setListStatus(
+        cursor ? "Ladataan lisää esiintyjiä..." : "Ladataan esiintyjiä..."
+      );
+      artistList.setAttribute("aria-busy", "true");
 
-        if (starBtn) {
-          starBtn.setAttribute("aria-pressed", String(isStarred));
-        }
-        if (starIcon) {
-          starIcon.textContent = isStarred ? "★" : "☆";
-        }
-        if (starText) {
-          starText.textContent = isStarred ? "Tähdellä merkitty" : "Merkitse tähdellä";
-        }
+      try {
+        const url = buildApiUrl("/items", cursor ? { cursor } : {});
+        const page = await getWithRetry(url, setListStatus);
 
-        const shouldShow = currentFilter === "all" || isStarred;
-        card.hidden = !shouldShow;
+        const incomingItems = Array.isArray(page)
+          ? page
+          : Array.isArray(page?.items)
+            ? page.items
+            : [];
 
-        if (shouldShow) {
-          visibleCount += 1;
-        }
-      }
-
-      if (listStatus) {
-        if (currentFilter === "starred" && visibleCount === 0) {
-          listStatus.textContent =
-            "Näytetään 0 keikkaa. Et ole vielä merkinnyt yhtään keikkaa tähdellä.";
+        if (cursor) {
+          allItems = allItems.concat(incomingItems);
         } else {
-          listStatus.textContent = `Näytetään ${visibleCount} / ${cards.length} keikkaa (tähdellä merkittyjä: ${starredIds.length}).`;
+          allItems = incomingItems;
         }
+
+        if (typeof page?.total === "number") {
+          totalCount = page.total;
+        }
+
+        nextCursor =
+          page && typeof page.next === "string" && page.next.length > 0
+            ? page.next
+            : null;
+
+        renderFilteredItems();
+      } catch (error) {
+        if (error.status === 429) {
+          setListStatus(
+            "Palvelin on juuri nyt ruuhkautunut (429). Yritä päivittää sivu hetken kuluttua.",
+            { error: true }
+          );
+        } else {
+          setListStatus(
+            "Esiintyjälistaa ei voitu ladata. Tarkista verkkoyhteys ja yritä päivittää sivu.",
+            { error: true }
+          );
+        }
+      } finally {
+        isLoading = false;
+        artistList.removeAttribute("aria-busy");
+        updateLoadMoreButton();
       }
     };
 
@@ -85,32 +524,54 @@ document.addEventListener("DOMContentLoaded", () => {
         starredIds.push(gigId);
       }
 
-      saveStars();
-      renderGigs();
+      saveStarredIds(starredIds);
+      renderFilteredItems();
     });
 
-    // Suodatinpainikkeet ("Kaikki" / "Vain tähdellä merkityt")
+    // Suodatinpainikkeet (lataa tarvittaessa loput sivut ennen tähtisuodatusta)
     for (const btn of filterButtons) {
-      btn.addEventListener("click", () => {
-        currentFilter = btn.dataset.gigFilter;
+      btn.addEventListener("click", async () => {
+        currentFilter = btn.dataset.gigFilter ?? "all";
         for (const other of filterButtons) {
           other.setAttribute("aria-pressed", String(other === btn));
         }
-        renderGigs();
+        if (currentFilter === "starred" && nextCursor) {
+          while (nextCursor) {
+            const prevCursor = nextCursor;
+            await fetchItemsPage(nextCursor);
+            if (nextCursor === prevCursor) break;
+          }
+        }
+        renderFilteredItems();
       });
     }
 
-    renderGigs();
+    // Hakukenttä
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value;
+        renderFilteredItems();
+      });
+    }
+
+    // Näytä lisää -sivutus
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener("click", () => {
+        if (nextCursor) {
+          fetchItemsPage(nextCursor);
+        }
+      });
+    }
+
+    fetchItemsPage();
   }
 
   // =========================================================
-  // 2. KYSYMYSLOMAKE, TARKISTUKSET JA LUONNOS (contact.html)
+  // 3. KYSYMYSLOMAKE, TARKISTUKSET JA LUONNOS (contact.html)
   // =========================================================
-  const DRAFT_STORAGE_KEY = "pohjanpiha-contact-draft";
   const form = document.getElementById("question-form");
 
   if (form) {
-    // Korvataan selaimen kuplat omilla saavutettavilla virheilmoituksilla
     form.noValidate = true;
 
     const statusBox = document.getElementById("form-status");
@@ -146,7 +607,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return "Tarkista kentän arvo.";
     };
 
-    // Palauta tallennettu luonnos sivun latautuessa
     try {
       const savedDraft = JSON.parse(localStorage.getItem(DRAFT_STORAGE_KEY));
       if (savedDraft && typeof savedDraft === "object") {
@@ -158,10 +618,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
     } catch {
-      // Ohitetaan virhe, jos tallennusta ei voi lukea
+      // Ohitetaan virhe
     }
 
-    // Poista virhe kirjoitettaessa ja tallenna luonnos
     form.addEventListener("input", (event) => {
       const field = event.target;
       if (
@@ -179,7 +638,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Tarkista kaikki kentät lähetettäessä
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       let firstInvalid = null;

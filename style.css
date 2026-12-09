@@ -602,3 +602,54 @@ footer {
     transition: none;
   }
 }
+
+/* E4: Lataustila, hakukenttä, asiakastiedot ja Näytä lisää -painike */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[aria-busy="true"] {
+  opacity: 0.65;
+  transition: opacity 0.2s ease;
+}
+
+.error-text {
+  color: var(--color-error);
+}
+
+.search-box {
+  flex: 1 1 14rem;
+}
+
+.artist-card.no-image {
+  grid-template-columns: 1fr;
+}
+
+.item-price {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.customer-details {
+  margin-top: var(--space-xs);
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.load-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-sm);
+}
+
+.load-more-wrap [hidden] {
+  display: none;
+}
