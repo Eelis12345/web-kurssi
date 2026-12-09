@@ -1,53 +1,109 @@
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="tyyli.css">
-    <title>Pohjanpiha Festival Esiintyjät</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <title>Pohjanpiha Festival – Artistit</title>
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="index.html">Etusivu</a>
-            <a href="about.html">Artistit</a>
-            <a href="listing.html">Osta liput</a>
-            <a href="contact.html">Lähetä kysymyksiä</a> 
-        </nav>
-    </header>
+  <header>
+    <div class="header-inner">
+      <span class="site-title">Pohjanpiha Festival</span>
+      <nav aria-label="Päävalikko">
+        <ul>
+          <li><a href="index.html">Etusivu</a></li>
+          <li><a href="about.html" aria-current="page">Artistit</a></li>
+          <li><a href="listing.html">Osta liput</a></li>
+          <li><a href="contact.html">Lähetä kysymyksiä</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <main>
-        <h1>Pohjanpiha Festival Esiintyjät</h1>
-        <section>
-            <h2>Jari</h2>
-            <img src="images/jari.png" alt="jari" width="200" height="200">
-            <p>
-                Jari soittaa 
-            </p>
-        </section>
-        <section>
-            <h2>Jukka</h2>
-            <img src="images/jukka.png" alt="jukka" width="200" height="200">
-            <p>
-                Jukka soittaa huuliharppua. Lavalla 3 kello 18.00-18.15
-            </p>
-        </section>
-        <section>
-            <h2>Pekka</h2>
-            <img src="images/pekka.jpg" alt="pekka" width="200" height="200">
-            <p>
-                Pekka soittaa 
-            </p>
-        </section>
-        <section>
-            <h2>Sirpa</h2>
-            <img src="images/sirpa.png" alt="sirpa" width="200" height="200">
-            <p>
-                Sirpa soittaa 
-            </p>
-        </section>
-    </main>
-    <footer>
-        <p>moi</p>
-    </footer>
+  <main>
+    <h1>Pohjanpiha Festival Esiintyjät</h1>
+
+    <div class="filter-bar">
+      <p id="star-count" aria-live="polite">Tähdellä merkityt keikat: 0</p>
+      <button type="button" id="filter-starred" class="filter-toggle" aria-pressed="false">
+        Näytä vain tähdellä merkityt
+      </button>
+    </div>
+
+    <p id="no-starred-msg" class="empty-notice" hidden>
+      Et ole vielä merkinnyt yhtään keikkaa tähdellä. Klikkaa keikan kohdalta Tähti-painiketta.
+    </p>
+
+    <div class="card-list" id="artist-list">
+      <section class="artist-card" data-gig-id="jari">
+        <img src="images/jari.png" alt="Artisti Jari esiintymässä" width="200" height="200">
+        <div class="artist-info">
+          <div class="artist-header">
+            <span class="stage-badge">Pe • Päälava • klo 17.00–17.45</span>
+            <button type="button" class="star-btn" aria-pressed="false" aria-label="Merkitse Jari tähdellä">
+              <span class="star-icon" aria-hidden="true">&#9734;</span>
+              <span class="star-label">Merkitse tähdellä</span>
+            </button>
+          </div>
+          <h2>Jari</h2>
+          <p>Jari soittaa akustista suomirockia ja kesäisiä klassikoita avaten perjantain Päälavan ohjelman.</p>
+        </div>
+      </section>
+
+      <section class="artist-card" data-gig-id="jukka">
+        <img src="images/jukka.png" alt="Artisti Jukka soittamassa huuliharppua" width="200" height="200">
+        <div class="artist-info">
+          <div class="artist-header">
+            <span class="stage-badge">Pe • Lava 3 • klo 18.00–18.15</span>
+            <button type="button" class="star-btn" aria-pressed="false" aria-label="Merkitse Jukka tähdellä">
+              <span class="star-icon" aria-hidden="true">&#9734;</span>
+              <span class="star-label">Merkitse tähdellä</span>
+            </button>
+          </div>
+          <h2>Jukka</h2>
+          <p>Jukka soittaa huuliharppua ja tuo talonpihan iltaan juurevaa blues-tunnelmaa.</p>
+        </div>
+      </section>
+
+      <section class="artist-card" data-gig-id="pekka">
+        <img src="images/pekka.jpg" alt="Artisti Pekka esiintymässä" width="200" height="200">
+        <div class="artist-info">
+          <div class="artist-header">
+            <span class="stage-badge">La • Järvilava • klo 19.30–20.30</span>
+            <button type="button" class="star-btn" aria-pressed="false" aria-label="Merkitse Pekka tähdellä">
+              <span class="star-icon" aria-hidden="true">&#9734;</span>
+              <span class="star-label">Merkitse tähdellä</span>
+            </button>
+          </div>
+          <h2>Pekka</h2>
+          <p>Pekka soittaa sähkökitaraa ja rakentaa energisiä instrumentaalimaisemia järven rannassa.</p>
+        </div>
+      </section>
+
+      <section class="artist-card" data-gig-id="sirpa">
+        <img src="images/sirpa.png" alt="Artisti Sirpa esiintymässä" width="200" height="200">
+        <div class="artist-info">
+          <div class="artist-header">
+            <span class="stage-badge">La • Päälava • klo 21.00–22.15</span>
+            <button type="button" class="star-btn" aria-pressed="false" aria-label="Merkitse Sirpa tähdellä">
+              <span class="star-icon" aria-hidden="true">&#9734;</span>
+              <span class="star-label">Merkitse tähdellä</span>
+            </button>
+          </div>
+          <h2>Sirpa</h2>
+          <p>Sirpa soittaa koskettimia ja laulaa lauantai-illan päättävässä tunnelmallisessa konsertissa.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; 2026 Pohjanpiha Festival • Alavus</p>
+      <p>Puhelin: 040 123 4567 | info@pohjanpihafestival.fi</p>
+    </div>
+  </footer>
 </body>
 </html>

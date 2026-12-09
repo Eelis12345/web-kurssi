@@ -2,28 +2,51 @@
 <html lang="fi">
 <head>
   <meta charset="UTF-8">
-  <link rel="stylesheet" href="tyyli.css">
-  <title>Pohjanpiha Festival</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Pohjanpiha Festival – Etusivu</title>
 </head>
-
 <body>
   <header>
-    <nav>
-      <a href="index.html">Etusivu</a>
-      <a href="about.html">Artistit</a>
-      <a href="listing.html">Osta liput</a>
-      <a href="contact.html">Lähetä kysymyksiä</a> 
-    </nav>
+    <div class="header-inner">
+      <span class="site-title">Pohjanpiha Festival</span>
+      <nav aria-label="Päävalikko">
+        <ul>
+          <li><a href="index.html" aria-current="page">Etusivu</a></li>
+          <li><a href="about.html">Artistit</a></li>
+          <li><a href="listing.html">Osta liput</a></li>
+          <li><a href="contact.html">Lähetä kysymyksiä</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
+
   <main>
-    <h1>Pohjanpiha Festival</h1>
-    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Odio rerum deleniti rem, laborum non vel consequatur saepe, qui, hic minus est exercitationem. Omnis, nesciunt. Voluptate, ipsa. Reiciendis esse culpa pariatur..</p>
+    <section class="hero">
+      <p class="hero-kicker">Alavus • Heinäkuu 2026 • 2 päivää</p>
+      <h1>Pohjanpiha Festival</h1>
+      <p>Kaksipäiväinen musiikkifestivaali Alavudella vanhalla talonpihalla järven rannalla. Kolme lavaa ja noin 30 esiintyjää keskellä kauneinta kesämaisemaa.</p>
+      <a class="cta" href="about.html">Katso esiintyjät ja aikataulut</a>
+    </section>
 
+    <div class="info-grid">
+      <article class="info-card">
+        <h2>3 lavaa järven rannalla</h2>
+        <p>Päälava, Järvilava ja Pihalava tarjoavat elävää musiikkia koko viikonlopun ajan. Merkitse suosikkikeikkasi tähdellä Artistit-sivulla.</p>
+      </article>
 
+      <article class="info-card">
+        <h2>Esteettömyys ja alueinfo</h2>
+        <p>Vanhan talonpihan kulkureitit ja esteettömät katselualueet on merkitty selkeästi. Onko sinulla kysyttävää alueesta? Lähetä meille viesti.</p>
+      </article>
+    </div>
   </main>
 
   <footer>
-    <p>0401234567</p>
+    <div class="footer-inner">
+      <p>&copy; 2026 Pohjanpiha Festival • Alavus</p>
+      <p>Puhelin: 040 123 4567 | info@pohjanpihafestival.fi</p>
+    </div>
   </footer>
 </body>
 </html>

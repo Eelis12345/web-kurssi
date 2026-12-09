@@ -1,32 +1,59 @@
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="tyyli.css">
-    <title>Lipunmyynti</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Pohjanpiha Festival – Osta liput</title>
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="index.html">Etusivu</a>
-            <a href="about.html">Artistit</a>
-            <a href="listing.html">Osta liput</a>
-            <a href="contact.html">Lähetä kysymyksiä</a>
-        </nav>
-    </header>
+  <header>
+    <div class="header-inner">
+      <span class="site-title">Pohjanpiha Festival</span>
+      <nav aria-label="Päävalikko">
+        <ul>
+          <li><a href="index.html">Etusivu</a></li>
+          <li><a href="about.html">Artistit</a></li>
+          <li><a href="listing.html" aria-current="page">Osta liput</a></li>
+          <li><a href="contact.html">Lähetä kysymyksiä</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <main>
-        <h1>Lipunmyynti</h1>
-        <h2>Hinnat</h2>
-        <h3>1 Päivä 30€</h3>
-        <h3>2 Päivää 50€</h3>
-        <h3>3 Päivää 70€</h3>
-    
-        <a href="skdoaksd.html">Osta liput täältä</a>
-    </main>
-    <footer>
-        <p>moi</p>
-    </footer>
+  <main>
+    <h1>Lipunmyynti</h1>
 
+    <section class="hero">
+      <h2>Liput myy lippukumppanimme</h2>
+      <p>Pohjanpiha Festival on kaksipäiväinen tapahtuma. Kaikki pääsyliput ostetaan virallisen lippukumppanimme verkkokaupasta.</p>
+      <a class="cta" href="https://www.lippu.fi" target="_blank" rel="noopener noreferrer">
+        Siirry lippukauppaan
+      </a>
+    </section>
+
+    <div class="ticket-grid">
+      <article class="ticket-card">
+        <h2>1 Päivän lippu</h2>
+        <p class="price">35 €</p>
+        <p>Sisäänpääsy joko perjantaina tai lauantaina kaikille kolmelle lavalle.</p>
+        <a class="cta" href="https://www.lippu.fi" target="_blank" rel="noopener noreferrer">Osta 1 pv lippu</a>
+      </article>
+
+      <article class="ticket-card">
+        <h2>2 Päivän festaripassi</h2>
+        <p class="price">60 €</p>
+        <p>Koko viikonlopun lippu Alavuden talonpihalle – perjantai ja lauantai.</p>
+        <a class="cta" href="https://www.lippu.fi" target="_blank" rel="noopener noreferrer">Osta 2 pv passi</a>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; 2026 Pohjanpiha Festival • Alavus</p>
+      <p>Puhelin: 040 123 4567 | info@pohjanpihafestival.fi</p>
+    </div>
+  </footer>
 </body>
 </html>

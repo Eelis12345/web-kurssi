@@ -1,0 +1,526 @@
+:root {
+  /* Värit – Asiakkaan "Satama"-paletti */
+  --color-bg: #f4f6fb;
+  --color-surface: #ffffff;
+  --color-primary: #1b2a4a;
+  --color-text: #1b2a4a;
+  --color-text-muted: #42526e;
+  --color-accent: #e0583b;
+  --color-border: #cbd5e1;
+  --color-error: #b91c1c;
+  --color-success: #15803d;
+
+  /* Typografia – Isot, vahvat kirjaimet */
+  --font-heading: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: Verdana, Geneva, Tahoma, sans-serif;
+
+  /* Välit ja muodot */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+
+  /* Varjot */
+  --shadow-sm: 0 2px 6px rgba(27, 42, 74, 0.12);
+  --shadow-md: 0 8px 20px rgba(27, 42, 74, 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0f172a;
+    --color-surface: #1e293b;
+    --color-primary: #0b1120;
+    --color-text: #f1f5f9;
+    --color-text-muted: #cbd5e1;
+    --color-accent: #f26b4e;
+    --color-border: #334155;
+    --color-error: #fca5a5;
+    --color-success: #86efac;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Näkyvä näppäimistöfokus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Ylätunniste ja navigaatio */
+header {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  padding: var(--space-md) var(--space-sm);
+  border-bottom: 4px solid var(--color-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.site-title {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+nav a {
+  display: inline-block;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+nav a:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+nav a[aria-current="page"] {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 -3px 0 var(--color-accent);
+}
+
+/* Pääsisältö */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+h2 {
+  font-size: 1.45rem;
+}
+
+p {
+  max-width: 65ch;
+}
+
+/* Etusivun hero ja infokortit */
+.hero {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 6px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg) var(--space-md);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-sm);
+}
+
+.hero-kicker {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+  padding: 0.3rem 0.8rem;
+  border: 2px solid var(--color-accent);
+  border-radius: 999px;
+}
+
+.cta {
+  display: inline-block;
+  margin-top: var(--space-xs);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.9rem 1.75rem;
+  border-radius: var(--radius-sm);
+  border-bottom: 4px solid var(--color-accent);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.info-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* Artistit-sivun suodatinpalkki ja tähtitoiminto */
+.filter-bar {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 1rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.filter-toggle[aria-pressed="true"] {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-accent);
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.artist-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.artist-card[hidden] {
+  display: none;
+}
+
+.artist-card img {
+  width: 100%;
+  max-width: 180px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin: 0 auto;
+}
+
+.artist-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.artist-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.stage-badge {
+  display: inline-block;
+  width: fit-content;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+.star-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.85rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.star-btn[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.star-icon {
+  color: var(--color-accent);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.empty-notice {
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Liput-sivu (lippukumppanin linkki) */
+.ticket-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.ticket-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 5px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+}
+
+.price {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+
+/* Kysymyslomake (contact.html) */
+.form-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 5px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-sm);
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+label {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+input.input-error,
+textarea.input-error {
+  border-color: var(--color-error);
+}
+
+.field-error {
+  color: var(--color-error);
+  font-size: 0.9rem;
+  font-weight: 700;
+  min-height: 1.2em;
+}
+
+.form-status {
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  display: none;
+}
+
+.form-status.success {
+  display: block;
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-success);
+  color: var(--color-success);
+}
+
+.form-status.error {
+  display: block;
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-error);
+  color: var(--color-error);
+}
+
+button[type="submit"] {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border: none;
+  border-bottom: 4px solid var(--color-accent);
+  cursor: pointer;
+  padding: 0.9rem 1.5rem;
+  border-radius: var(--radius-sm);
+}
+
+/* Alatunniste – sama kaikilla sivuilla */
+footer {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-top: 4px solid var(--color-accent);
+  padding: var(--space-md) var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.footer-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* Isommat näytöt */
+@media (min-width: 640px) {
+  .header-inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .info-grid,
+  .ticket-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .artist-card {
+    grid-template-columns: 180px 1fr;
+    gap: var(--space-md);
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}

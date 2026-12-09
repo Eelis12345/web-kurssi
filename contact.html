@@ -1,32 +1,75 @@
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="tyyli.css">
-    <title>Kysymykset</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <title>Pohjanpiha Festival – Lähetä kysymyksiä</title>
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="index.html">Etusivu</a>
-            <a href="about.html">Artistit</a>
-            <a href="listing.html">Osta liput</a>
-            <a href="contact.html">Lähetä kysymyksiä</a> 
-        </nav>
-    </header>
-    <main>
-        <h1>Lähetä meille kysymyksiä</h1>
-        <form action="/action_page2.php">
-            <label for="kysymys">Kysymys:</label>
-            <input type="text" id="kysymys" name="kysymys">
-            <input type="submit" value="Submit">
-        </form>
+  <header>
+    <div class="header-inner">
+      <span class="site-title">Pohjanpiha Festival</span>
+      <nav aria-label="Päävalikko">
+        <ul>
+          <li><a href="index.html">Etusivu</a></li>
+          <li><a href="about.html">Artistit</a></li>
+          <li><a href="listing.html">Osta liput</a></li>
+          <li><a href="contact.html" aria-current="page">Lähetä kysymyksiä</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
+  <main>
+    <h1>Lähetä meille kysymyksiä</h1>
 
-    </main>
-    <footer>
-        <p>moi</p>
-    </footer>
+    <section class="form-card" aria-labelledby="lomake-otsikko">
+      <h2 id="lomake-otsikko">Kysy alueesta tai esteettömyydestä</h2>
+      <p>Vastaamme mielellämme festivaalialuetta, kulkureittejä ja esteettömyyttä koskeviin kysymyksiin.</p>
 
+      <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+
+      <form id="question-form" novalidate>
+        <div class="form-group">
+          <label for="aihe">Aihe:</label>
+          <select id="aihe" name="aihe">
+            <option value="esteettomyys">Esteettömyys ja kulkureitit</option>
+            <option value="alue">Festivaalialue ja pysäköinti</option>
+            <option value="ohjelma">Esiintyjät ja aikataulut</option>
+            <option value="muu">Muu kysymys</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="nimi">Nimi (pakollinen):</label>
+          <input type="text" id="nimi" name="nimi" placeholder="Etunimi Sukunimi" required>
+          <span class="field-error" id="nimi-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Sähköposti (pakollinen):</label>
+          <input type="email" id="email" name="email" placeholder="nimi@esimerkki.fi" required>
+          <span class="field-error" id="email-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="kysymys">Kysymys (pakollinen):</label>
+          <textarea id="kysymys" name="kysymys" rows="4" placeholder="Kirjoita kysymyksesi tähän..." required></textarea>
+          <span class="field-error" id="kysymys-error" aria-live="polite"></span>
+        </div>
+
+        <button type="submit">Lähetä kysymys</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; 2026 Pohjanpiha Festival • Alavus</p>
+      <p>Puhelin: 040 123 4567 | info@pohjanpihafestival.fi</p>
+    </div>
+  </footer>
 </body>
 </html>
