@@ -2,22 +2,38 @@
 <html lang="fi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
   <title>Pohjanpiha Festival – Osta liput</title>
 </head>
 <body>
   <header>
     <div class="header-inner">
       <span class="site-title">Pohjanpiha Festival</span>
-      <nav aria-label="Päävalikko">
-        <ul>
-          <li><a href="index.html">Etusivu</a></li>
-          <li><a href="about.html">Artistit</a></li>
-          <li><a href="listing.html" aria-current="page">Osta liput</a></li>
-          <li><a href="contact.html">Lähetä kysymyksiä</a></li>
+      <div class="header-controls">
+        <nav aria-label="Päävalikko">
+          <ul>
+            <li><a href="index.html">Etusivu</a></li>
+            <li><a href="about.html">Artistit</a></li>
+            <li><a href="listing.html" aria-current="page">Osta liput</a></li>
+            <li><a href="contact.html">Lähetä kysymyksiä</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="info-button" class="popover-trigger" popovertarget="info-menu">
+          Hyvä tietää
+        </button>
+        <ul id="info-menu" popover>
+          <li>
+            <a href="contact.html">Esteettömyys</a>
+            <p>Tasaiset kulkureitit talonpihalla ja esteetön katselualue Päälavalla.</p>
+          </li>
+          <li>
+            <a href="listing.html">Liput portilta ja ennakkoon</a>
+            <p>Ennakkoliput myy virallinen lippukumppanimme.</p>
+          </li>
         </ul>
-      </nav>
+      </div>
     </div>
   </header>
 

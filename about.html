@@ -2,7 +2,7 @@
 <html lang="fi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
   <title>Pohjanpiha Festival – Artistit</title>
@@ -11,14 +11,29 @@
   <header>
     <div class="header-inner">
       <span class="site-title">Pohjanpiha Festival</span>
-      <nav aria-label="Päävalikko">
-        <ul>
-          <li><a href="index.html">Etusivu</a></li>
-          <li><a href="about.html" aria-current="page">Artistit</a></li>
-          <li><a href="listing.html">Osta liput</a></li>
-          <li><a href="contact.html">Lähetä kysymyksiä</a></li>
+      <div class="header-controls">
+        <nav aria-label="Päävalikko">
+          <ul>
+            <li><a href="index.html">Etusivu</a></li>
+            <li><a href="about.html" aria-current="page">Artistit</a></li>
+            <li><a href="listing.html">Osta liput</a></li>
+            <li><a href="contact.html">Lähetä kysymyksiä</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="info-button" class="popover-trigger" popovertarget="info-menu">
+          Hyvä tietää
+        </button>
+        <ul id="info-menu" popover>
+          <li>
+            <a href="contact.html">Esteettömyys</a>
+            <p>Tasaiset kulkureitit talonpihalla ja esteetön katselualue Päälavalla.</p>
+          </li>
+          <li>
+            <a href="listing.html">Liput portilta ja ennakkoon</a>
+            <p>Ennakkoliput myy virallinen lippukumppanimme.</p>
+          </li>
         </ul>
-      </nav>
+      </div>
     </div>
   </header>
 
@@ -26,15 +41,18 @@
     <h1>Pohjanpiha Festival Esiintyjät</h1>
 
     <div class="filter-bar">
-      <p id="star-count" aria-live="polite">Tähdellä merkityt keikat: 0</p>
-      <button type="button" id="filter-starred" class="filter-toggle" aria-pressed="false">
-        Näytä vain tähdellä merkityt
-      </button>
+      <div class="filter-buttons" role="group" aria-label="Suodata keikkoja">
+        <button type="button" class="filter-btn" data-gig-filter="all" aria-pressed="true">
+          Kaikki keikat
+        </button>
+        <button type="button" class="filter-btn" data-gig-filter="starred" aria-pressed="false">
+          Vain tähdellä merkityt
+        </button>
+      </div>
+      <p id="gig-status" class="status-text" role="status">
+        Näytetään 4 / 4 keikkaa (tähdellä merkittyjä: 0).
+      </p>
     </div>
-
-    <p id="no-starred-msg" class="empty-notice" hidden>
-      Et ole vielä merkinnyt yhtään keikkaa tähdellä. Klikkaa keikan kohdalta Tähti-painiketta.
-    </p>
 
     <div class="card-list" id="artist-list">
       <section class="artist-card" data-gig-id="jari">
@@ -42,9 +60,9 @@
         <div class="artist-info">
           <div class="artist-header">
             <span class="stage-badge">Pe • Päälava • klo 17.00–17.45</span>
-            <button type="button" class="star-btn" aria-pressed="false" aria-label="Merkitse Jari tähdellä">
-              <span class="star-icon" aria-hidden="true">&#9734;</span>
-              <span class="star-label">Merkitse tähdellä</span>
+            <button type="button" class="star-btn" aria-pressed="false">
+              <span class="star-icon" aria-hidden="true">☆</span>
+              <span class="star-text">Merkitse tähdellä</span>
             </button>
           </div>
           <h2>Jari</h2>
@@ -57,9 +75,9 @@
         <div class="artist-info">
           <div class="artist-header">
             <span class="stage-badge">Pe • Lava 3 • klo 18.00–18.15</span>
-            <button type="button" class="star-btn" aria-pressed="false" aria-label="Merkitse Jukka tähdellä">
-              <span class="star-icon" aria-hidden="true">&#9734;</span>
-              <span class="star-label">Merkitse tähdellä</span>
+            <button type="button" class="star-btn" aria-pressed="false">
+              <span class="star-icon" aria-hidden="true">☆</span>
+              <span class="star-text">Merkitse tähdellä</span>
             </button>
           </div>
           <h2>Jukka</h2>
@@ -72,9 +90,9 @@
         <div class="artist-info">
           <div class="artist-header">
             <span class="stage-badge">La • Järvilava • klo 19.30–20.30</span>
-            <button type="button" class="star-btn" aria-pressed="false" aria-label="Merkitse Pekka tähdellä">
-              <span class="star-icon" aria-hidden="true">&#9734;</span>
-              <span class="star-label">Merkitse tähdellä</span>
+            <button type="button" class="star-btn" aria-pressed="false">
+              <span class="star-icon" aria-hidden="true">☆</span>
+              <span class="star-text">Merkitse tähdellä</span>
             </button>
           </div>
           <h2>Pekka</h2>
@@ -87,9 +105,9 @@
         <div class="artist-info">
           <div class="artist-header">
             <span class="stage-badge">La • Päälava • klo 21.00–22.15</span>
-            <button type="button" class="star-btn" aria-pressed="false" aria-label="Merkitse Sirpa tähdellä">
-              <span class="star-icon" aria-hidden="true">&#9734;</span>
-              <span class="star-label">Merkitse tähdellä</span>
+            <button type="button" class="star-btn" aria-pressed="false">
+              <span class="star-icon" aria-hidden="true">☆</span>
+              <span class="star-text">Merkitse tähdellä</span>
             </button>
           </div>
           <h2>Sirpa</h2>

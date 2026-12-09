@@ -2,7 +2,7 @@
 <html lang="fi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
   <title>Pohjanpiha Festival – Lähetä kysymyksiä</title>
@@ -11,14 +11,29 @@
   <header>
     <div class="header-inner">
       <span class="site-title">Pohjanpiha Festival</span>
-      <nav aria-label="Päävalikko">
-        <ul>
-          <li><a href="index.html">Etusivu</a></li>
-          <li><a href="about.html">Artistit</a></li>
-          <li><a href="listing.html">Osta liput</a></li>
-          <li><a href="contact.html" aria-current="page">Lähetä kysymyksiä</a></li>
+      <div class="header-controls">
+        <nav aria-label="Päävalikko">
+          <ul>
+            <li><a href="index.html">Etusivu</a></li>
+            <li><a href="about.html">Artistit</a></li>
+            <li><a href="listing.html">Osta liput</a></li>
+            <li><a href="contact.html" aria-current="page">Lähetä kysymyksiä</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="info-button" class="popover-trigger" popovertarget="info-menu">
+          Hyvä tietää
+        </button>
+        <ul id="info-menu" popover>
+          <li>
+            <a href="contact.html">Esteettömyys</a>
+            <p>Tasaiset kulkureitit talonpihalla ja esteetön katselualue Päälavalla.</p>
+          </li>
+          <li>
+            <a href="listing.html">Liput portilta ja ennakkoon</a>
+            <p>Ennakkoliput myy virallinen lippukumppanimme.</p>
+          </li>
         </ul>
-      </nav>
+      </div>
     </div>
   </header>
 
@@ -27,41 +42,44 @@
 
     <section class="form-card" aria-labelledby="lomake-otsikko">
       <h2 id="lomake-otsikko">Kysy alueesta tai esteettömyydestä</h2>
-      <p>Vastaamme mielellämme festivaalialuetta, kulkureittejä ja esteettömyyttä koskeviin kysymyksiin.</p>
+      <p>Tähdellä (*) merkityt kentät ovat pakollisia. Luonnoksesi tallentuu automaattisesti selaimeen.</p>
 
-      <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
-
-      <form id="question-form" novalidate>
-        <div class="form-group">
-          <label for="aihe">Aihe:</label>
+      <form id="question-form">
+        <div class="field">
+          <label for="aihe">Aihe</label>
           <select id="aihe" name="aihe">
-            <option value="esteettomyys">Esteettömyys ja kulkureitit</option>
-            <option value="alue">Festivaalialue ja pysäköinti</option>
-            <option value="ohjelma">Esiintyjät ja aikataulut</option>
-            <option value="muu">Muu kysymys</option>
+            <option value="Esteettömyys ja kulkureitit">Esteettömyys ja kulkureitit</option>
+            <option value="Festivaalialue ja pysäköinti">Festivaalialue ja pysäköinti</option>
+            <option value="Esiintyjät ja aikataulut">Esiintyjät ja aikataulut</option>
+            <option value="Muu kysymys">Muu kysymys</option>
           </select>
         </div>
 
-        <div class="form-group">
-          <label for="nimi">Nimi (pakollinen):</label>
-          <input type="text" id="nimi" name="nimi" placeholder="Etunimi Sukunimi" required>
-          <span class="field-error" id="nimi-error" aria-live="polite"></span>
+        <div class="field">
+          <label for="nimi">Nimi *</label>
+          <p id="nimi-hint" class="field-hint">Vähintään 2 merkkiä.</p>
+          <input type="text" id="nimi" name="nimi" autocomplete="name" minlength="2" required aria-describedby="nimi-hint nimi-error">
+          <p id="nimi-error" class="error"></p>
         </div>
 
-        <div class="form-group">
-          <label for="email">Sähköposti (pakollinen):</label>
-          <input type="email" id="email" name="email" placeholder="nimi@esimerkki.fi" required>
-          <span class="field-error" id="email-error" aria-live="polite"></span>
+        <div class="field">
+          <label for="email">Sähköposti *</label>
+          <p id="email-hint" class="field-hint">Esimerkiksi nimi@esimerkki.fi.</p>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint email-error">
+          <p id="email-error" class="error"></p>
         </div>
 
-        <div class="form-group">
-          <label for="kysymys">Kysymys (pakollinen):</label>
-          <textarea id="kysymys" name="kysymys" rows="4" placeholder="Kirjoita kysymyksesi tähän..." required></textarea>
-          <span class="field-error" id="kysymys-error" aria-live="polite"></span>
+        <div class="field">
+          <label for="kysymys">Kysymys *</label>
+          <p id="kysymys-hint" class="field-hint">Kirjoita kysymyksesi vähintään 5 merkillä.</p>
+          <textarea id="kysymys" name="kysymys" rows="4" minlength="5" required aria-describedby="kysymys-hint kysymys-error"></textarea>
+          <p id="kysymys-error" class="error"></p>
         </div>
 
-        <button type="submit">Lähetä kysymys</button>
+        <button type="submit">Tarkista kysymys</button>
       </form>
+
+      <p id="form-status" class="form-status" role="status"></p>
     </section>
   </main>
 
