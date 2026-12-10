@@ -7,6 +7,7 @@
   --color-primary: #1b2a4a;
   --color-text: #1b2a4a;
   --color-accent: #e0583b;
+  --color-star: #b8371d;
   --color-border: #cbd5e1;
   --color-error: #b91c1c;
   --color-success: #15803d;
@@ -35,6 +36,7 @@
     --color-primary: #0b1120;
     --color-text: #f1f5f9;
     --color-accent: #f26b4e;
+    --color-star: #f26b4e;
     --color-border: #334155;
     --color-error: #fca5a5;
     --color-success: #86efac;
@@ -660,4 +662,84 @@ footer {
 
 .load-more-wrap [hidden] {
   display: none;
+}
+
+/* Live-tehtävä: Kävijöiden arvostelut etusivulla */
+.reviews-section {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 5px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.reviews-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.review-filter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.review-filter-label input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  padding: 0;
+  flex-shrink: 0;
+  accent-color: var(--color-star);
+  cursor: pointer;
+}
+
+.reviews-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+}
+
+.review-card {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.review-card[hidden] {
+  display: none;
+}
+
+.review-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.review-author {
+  font-family: var(--font-heading);
+  font-weight: 800;
+}
+
+.review-stars {
+  color: var(--color-star);
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
 }

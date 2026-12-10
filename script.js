@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const CUSTOMER_ID = 3; // Toimeksianto Nº 03: Pohjanpiha Festival
   const STAR_STORAGE_KEY = "pohjanpiha-starred-gigs";
   const DRAFT_STORAGE_KEY = "pohjanpiha-contact-draft";
+  const REVIEWS_STORAGE_KEY = "pohjanpiha-top-reviews-only";
 
   // =========================================================
   // APUFUNKTIOT: URL, FETCH, 429 RETRY JA MUOTOILU
@@ -222,7 +223,149 @@ document.addEventListener("DOMContentLoaded", () => {
   loadCustomerInfo();
 
   // =========================================================
-  // 2. ESIINTYJÄT / OHJELMA RAJAPINNASTA (/items) + TÄHDET
+  // 2. ASIAKKAIDEN ARVOSTELUT ETUSIVULLE (/reviews)
+  // =========================================================
+  const reviewsSection = document.getElementById("reviews");
+  const reviewsList = document.getElementById("reviews-list");
+  const reviewsStatus = document.getElementById("reviews-status");
+  const topReviewsCheckbox = document.getElementById("top-reviews-only");
+
+  if (reviewsSection && reviewsList && topReviewsCheckbox) {
+    const setReviewsStatus = (text, { error = false } = {}) => {
+      if (!reviewsStatus) return;
+      reviewsStatus.textContent = text;
+      reviewsStatus.classList.toggle("error-text", error);
+    };
+
+    const loadTopOnlyPreference = () => {
+      try {
+        return localStorage.getItem(REVIEWS_STORAGE_KEY) === "true";
+      } catch {
+        return false;
+      }
+    };
+
+    const saveTopOnlyPreference = (checked) => {
+      try {
+        localStorage.setItem(REVIEWS_STORAGE_KEY, String(checked));
+      } catch {
+        // Ohitetaan virhe, jos tallennus on estetty
+      }
+    };
+
+    const applyReviewFilter = () => {
+      const onlyTop = topReviewsCheckbox.checked;
+      const cards = reviewsList.querySelectorAll("[data-id][data-rating]");
+      let visibleCount = 0;
+
+      for (const card of cards) {
+        const rating = Number(card.dataset.rating);
+        const matches = !onlyTop || (Number.isFinite(rating) && rating >= 4);
+        card.hidden = !matches;
+        if (matches) {
+          visibleCount += 1;
+        }
+      }
+
+      if (cards.length > 0) {
+        setReviewsStatus(
+          onlyTop
+            ? `Näytetään ${visibleCount} / ${cards.length} arvostelua (4–5 tähteä).`
+            : `Näytetään kaikki ${cards.length} arvostelua.`
+        );
+      }
+    };
+
+    const renderStars = (ratingValue) => {
+      const num = Number(ratingValue);
+      if (!Number.isFinite(num)) return "";
+      const clamped = Math.max(0, Math.min(5, Math.round(num)));
+      return "★".repeat(clamped) + "☆".repeat(5 - clamped);
+    };
+
+    const createReviewCard = (review) => {
+      const article = document.createElement("article");
+      article.className = "review-card";
+      article.dataset.id = review.id == null ? "" : String(review.id);
+      article.dataset.rating = review.rating == null ? "" : String(review.rating);
+
+      const topRow = document.createElement("div");
+      topRow.className = "review-top";
+
+      const authorEl = document.createElement("strong");
+      authorEl.className = "review-author";
+      authorEl.textContent =
+        review.name == null || String(review.name).trim() === ""
+          ? "Anonyymi"
+          : String(review.name);
+
+      const starsEl = document.createElement("span");
+      starsEl.className = "review-stars";
+      const ratingNum = Number(review.rating);
+      if (Number.isFinite(ratingNum)) {
+        starsEl.setAttribute("aria-label", `${ratingNum} / 5 tähteä`);
+      }
+      starsEl.textContent = renderStars(review.rating);
+
+      topRow.append(authorEl, starsEl);
+
+      const textEl = document.createElement("p");
+      textEl.className = "review-text";
+      textEl.textContent = review.text == null ? "" : String(review.text);
+
+      article.append(topRow, textEl);
+      return article;
+    };
+
+    topReviewsCheckbox.checked = loadTopOnlyPreference();
+
+    topReviewsCheckbox.addEventListener("change", () => {
+      saveTopOnlyPreference(topReviewsCheckbox.checked);
+      applyReviewFilter();
+    });
+
+    async function loadReviews() {
+      setReviewsStatus("Ladataan kävijöiden arvosteluja...");
+      reviewsList.setAttribute("aria-busy", "true");
+
+      try {
+        const url = buildApiUrl("/reviews");
+        const data = await getWithRetry(url, setReviewsStatus);
+        const items = Array.isArray(data)
+          ? data
+          : Array.isArray(data?.items)
+            ? data.items
+            : Array.isArray(data?.reviews)
+              ? data.reviews
+              : [];
+
+        reviewsList.replaceChildren();
+
+        if (items.length === 0) {
+          setReviewsStatus("Ei vielä julkaistuja arvosteluja.");
+          return;
+        }
+
+        for (const review of items) {
+          reviewsList.append(createReviewCard(review));
+        }
+
+        applyReviewFilter();
+      } catch {
+        setReviewsStatus(
+          "Arvosteluja ei voitu ladata juuri nyt. Muu sivusto toimii normaalisti.",
+          { error: true }
+        );
+      } finally {
+        reviewsList.removeAttribute("aria-busy");
+      }
+    }
+
+    loadReviews();
+  }
+
+  // =========================================================
+  // 3. ESIINTYJÄT / OHJELMA RAJAPINNASTA (/items) + TÄHDET
   // =========================================================
   const artistList = document.getElementById("artist-list");
   const filterButtons = document.querySelectorAll("[data-gig-filter]");
@@ -280,7 +423,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const section = document.createElement("section");
       section.className = "artist-card";
       section.dataset.gigId = gigId;
-        
+
       const imageUrl = item.image ?? item.image_url;
       if (typeof imageUrl === "string" && imageUrl.trim() !== "") {
         const img = document.createElement("img");
@@ -570,7 +713,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================================
-  // 3. KYSYMYSLOMAKE, TARKISTUKSET JA LUONNOS (contact.html)
+  // 4. KYSYMYSLOMAKE, TARKISTUKSET JA LUONNOS (contact.html)
   // =========================================================
   const form = document.getElementById("question-form");
 
